@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f2">
+  <meta name="description" content="CamAct evaluates how agents use evidence from personal photo albums to carry out requests in applications. Explore the paper, benchmark results, and public task browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CamAct">
+  <meta property="og:title" content="CamAct: From Personal Visual Memories to Actions">
+  <meta property="og:description" content="CamAct evaluates how agents use evidence from personal photo albums to carry out requests in applications. Explore the paper, benchmark results, and public task browser.">
+  <meta property="og:url" content="https://hhankyangg.github.io/camact-page/">
+  <meta property="og:image" content="https://hhankyangg.github.io/camact-page/assets/og-banner.png">
+  <meta property="og:image:alt" content="CamAct: From Personal Visual Memories to Actions">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CamAct: From Personal Visual Memories to Actions">
+  <meta name="twitter:description" content="CamAct evaluates how agents use evidence from personal photo albums to carry out requests in applications. Explore the paper, benchmark results, and public task browser.">
+  <meta name="twitter:image" content="https://hhankyangg.github.io/camact-page/assets/og-banner.png">
+  <meta name="twitter:image:alt" content="CamAct: From Personal Visual Memories to Actions">
+  <title>CamAct: From Personal Visual Memories to Actions</title>
+  <link rel="icon" href="assets/icons/camact.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/leaderboard.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/album.css">
+  <script defer src="data/benchmark.js"></script>
+  <script defer src="data/leaderboard.js"></script>
+  <script defer src="data/publication.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/project.js"></script>
+  <script defer src="js/leaderboard.js"></script>
+  <script defer src="data/album.js"></script>
+  <script defer src="js/album.js"></script>
+</head>
+<body id="top" data-page="project" data-base="./">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+  <main id="main">
+    <div class="hero">
+      <p class="kicker">A personal photo album benchmark</p>
+      <h1 class="paper-title"><span class="title-line">CamAct: From Personal</span> <span class="title-line"><em>Visual Memories</em> <span class="title-ending">to Actions</span></span></h1>
+      <div class="author-lines" aria-label="Authors">
+        <div class="author-line">
+          <span>Sihan Yang<sup>1,*</sup></span> <span>Junhao Wang<sup>2,*</sup></span>
+          <span>Binxiao Xu<sup>1,*</sup></span> <span>Ning Ding<sup>7</sup></span> <span>Zhiyuan Feng<sup>3</sup></span>
+        </div>
+        <div class="author-line">
+          <span>Chengqi Duan<sup>4</sup></span> <span>Zhekai Chen<sup>5</sup></span> <span>Bohan Zeng<sup>1</sup></span>
+          <span>Yuheng Li<sup>6</sup></span> <span>Wentao Zhang<sup>1,‡</sup></span> <span>Yehui Tang<sup>7,‡</sup></span>
+        </div>
+      </div>
+      <p class="affiliations"><span><sup>1</sup>PKU</span> <span><sup>2</sup>XJTU</span> <span><sup>3</sup>THU</span> <span><sup>4</sup>HKU</span> <span><sup>5</sup>Tencent</span> <span><sup>6</sup>Adobe</span> <span><sup>7</sup>Samsung Research</span></p>
+      <p class="contributions"><span><sup>*</sup>Equal contribution</span> <span><sup>‡</sup>Corresponding authors</span></p>
+      <nav class="resources" aria-label="Project resources">
+        <a class="resource" id="paper-link" aria-disabled="true"><span data-icon="paper"></span>Paper <small>Coming soon</small></a>
+        <a class="resource" href="https://github.com/Hhankyangg/camact"><span data-icon="code"></span>GitHub</a>
+        <a class="resource" href="https://huggingface.co/datasets/Ryanjxy/CamAct-Benchmark"><span data-icon="dataset"></span>Dataset</a>
+        <a class="resource" href="leaderboard/index.html"><span data-icon="leaderboard"></span>Leaderboard</a>
+        <a class="resource" href="tasks/index.html"><span data-icon="tasks"></span>Browse Tasks</a>
+      </nav>
+    </div>
+    <div class="wrap project-sections">
+      <section id="abstract" aria-labelledby="abstract-title">
+        <h2 class="section-title" id="abstract-title">Abstract</h2>
+        <div class="abstract-copy">
+          <p>Prior work on personal agents has explored how to answer questions about personal photos and infer users’ needs from conversation history. In everyday life, people also use their albums to get things done, from sharing photos with friends and writing event recaps to deciding what to pack for a trip. This raises a question: can an agent draw on a personal photo album to carry out a user’s request in an application?</p>
+          <p>To answer this question, we introduce CamAct, a benchmark for agents that work with personal photo albums. To build the benchmark, we identify events documented in personal albums, construct requests around them, and review the target photos and completion criteria. CamAct comprises 400 tasks covering communication, organization, and planning across 20 users and 15,606 photos, with a human-reviewed evaluation rubric for each task. Completing these tasks requires an agent to select relevant photos, keep its choices aligned with the user’s requirements, and check the outcomes of its actions.</p>
+          <p>With this in mind, we introduce CAMACT-CLAR, an agent harness that tracks candidate photos, changes in user requirements, and action receipts returned by tools after each interaction to guide the next step. With DeepSeek Flash as the agent model, it achieves a Pass Rate of 69.25%, outperforming the strongest agent harness by 10.75 percentage points while using fewer tokens than agent harnesses.</p>
+        </div>
+        <dl class="stat-band" aria-label="Benchmark statistics">
+          <div class="stat"><dt class="table-label">Users</dt><dd><span class="stat-value" data-stat="users"></span><span class="stat-note">One personal album each</span></dd></div>
+          <div class="stat"><dt class="table-label">Images</dt><dd><span class="stat-value" data-stat="images"></span><span class="stat-note">Original album records</span></dd></div>
+          <div class="stat"><dt class="table-label">Tasks</dt><dd><span class="stat-value" data-stat="tasks"></span><span class="stat-note">Across nine categories</span></dd></div>
+          <div class="stat"><dt class="table-label">Rubric checks</dt><dd><span class="stat-value" data-stat="checks"></span><span class="stat-note">Human-reviewed criteria</span></dd></div>
+        </dl>
+      </section>
+
+      <section id="benchmark" aria-labelledby="benchmark-title">
+        <h2 class="section-title" id="benchmark-title">Benchmark</h2>
+        <p class="section-copy"><strong>CamAct</strong> tests whether an agent can use personal photos to complete a task in an app. Tasks include sharing photos, organizing albums, and booking services.</p>
+        <nav class="settings-list" id="settings-list" aria-label="Browse tasks by interaction setting"></nav>
+        <figure class="plate">
+          <img src="assets/figures/gavin-preview.webp" width="2304" height="954" loading="lazy" alt="An agent uses Gavin’s chat with Hayden to find two climbing photos and publish a private Moments post.">
+        </figure>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 class="section-title" id="method-title">Method</h2>
+        <p class="section-copy"><strong>CamAct-CLAR</strong> uses Closed-Loop Action-Guided Retrieval to decide when to keep searching an album and when to act.</p>
+        <ul class="method-points">
+          <li>The agent searches photo metadata, browses thumbnails, and opens original images to check visual details.</li>
+          <li>After a tool result or user reply, an observer tracks candidate photos, user requirements, and action receipts to guide the next step.</li>
+        </ul>
+        <figure class="plate">
+          <img src="assets/figures/clar-preview.png" width="2304" height="657" loading="lazy" alt="The agent uses album tools and observer feedback alongside the interaction history to choose its next action.">
+        </figure>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 class="section-title" id="results-title">Leaderboard</h2>
+        <div class="page-controls">
+          <p class="section-copy">Overall · <span id="agent-model"></span></p>
+          <span class="count-label" id="board-count"></span>
+        </div>
+        <div id="scores-panel"></div>
+        <a class="text-link leaderboard-link" href="leaderboard/index.html">View full leaderboard <span data-icon="arrow"></span></a>
+      </section>
+
+      <section id="cite" aria-labelledby="cite-title">
+        <h2 class="section-title" id="cite-title">Cite CamAct</h2>
+        <div class="cite-copy"><p id="cite-status">Citation details will be available with the arXiv release.</p>
+          <pre id="bibtex" hidden></pre><button type="button" class="text-link" id="copy-citation" hidden>Copy BibTeX</button><span id="copy-status" role="status"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"></footer>
+</body>
+</html>

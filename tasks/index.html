@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f2">
+  <meta name="description" content="Browse the original user requests in CamAct. Search by task ID, category, or request text and filter by interaction setting.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CamAct">
+  <meta property="og:title" content="CamAct Task Browser">
+  <meta property="og:description" content="Browse the original user requests in CamAct. Search by task ID, category, or request text and filter by interaction setting.">
+  <meta property="og:url" content="https://hhankyangg.github.io/camact-page/tasks/">
+  <meta property="og:image" content="https://hhankyangg.github.io/camact-page/assets/og-banner.png">
+  <meta property="og:image:alt" content="CamAct: From Personal Visual Memories to Actions">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CamAct Task Browser">
+  <meta name="twitter:description" content="Browse the original user requests in CamAct. Search by task ID, category, or request text and filter by interaction setting.">
+  <meta name="twitter:image" content="https://hhankyangg.github.io/camact-page/assets/og-banner.png">
+  <meta name="twitter:image:alt" content="CamAct: From Personal Visual Memories to Actions">
+  <title>CamAct Task Browser</title>
+  <link rel="icon" href="../assets/icons/camact.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/tasks.css">
+  <link rel="stylesheet" href="../css/album.css">
+  <script defer src="../data/benchmark.js"></script>
+  <script defer src="../data/tasks.js"></script>
+  <script defer src="../js/common.js"></script>
+  <script defer src="../js/tasks.js"></script>
+  <script defer src="../data/album.js"></script>
+  <script defer src="../js/album.js"></script>
+</head>
+<body id="top" data-page="tasks" data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+  <main class="wrap" id="main">
+    <header class="page-intro">
+      <div class="intro-line"><h1 class="page-title">CamAct <em>Task Browser</em></h1><a class="text-link" href="../leaderboard/index.html">View Leaderboard <span data-icon="arrow"></span></a></div>
+      <p class="page-deck">Explore <strong id="task-total"></strong> original user requests across nine categories. Choose a card to read the full request.</p>
+    </header>
+    <div class="browser-controls">
+      <div class="segmented" id="task-tabs" role="tablist" aria-label="Task interaction setting"></div>
+      <div class="filter-fields">
+        <label class="search-field"><span class="sr-only">Search by task ID, category, or request</span><span data-icon="search"></span><input type="search" id="search" placeholder="Search tasks..." autocomplete="off"></label>
+        <label class="select-field"><span>Category</span><select id="category"><option value="">All categories</option></select></label>
+      </div>
+    </div>
+    <section class="task-panel" id="task-panel" role="tabpanel" tabindex="0">
+      <div class="result-line"><p class="count-label" id="task-count" role="status" aria-atomic="true"></p><button class="clear-filters" type="button" id="clear-filters" hidden>Clear filters</button></div>
+      <div class="task-grid" id="task-grid"></div>
+      <div class="empty-state" id="empty" hidden><h2>No matching tasks</h2><p>Try a different search or clear the filters.</p><button class="text-link" type="button" id="empty-reset">Show all tasks</button></div>
+      <nav class="pagination" id="pagination" aria-label="Task pages" hidden>
+        <button type="button" id="previous">Previous</button>
+        <label class="page-picker"><span>Page</span> <select id="page-select" aria-label="Go to task page"></select> <span id="page-total"></span></label>
+        <button type="button" id="next">Next</button>
+      </nav>
+    </section>
+  </main>
+  <footer class="site-footer"></footer>
+  <dialog class="request-dialog" id="request-dialog" aria-labelledby="request-title">
+    <div class="modal-bar"><span class="task-id" id="detail-id"></span><button class="close-button" type="button" data-close aria-label="Close task" autofocus><span data-icon="close"></span></button></div>
+    <h2 id="request-title"></h2><span class="setting-tag" id="detail-setting"></span>
+    <p class="table-label request-label">User request</p><blockquote id="request-text"></blockquote>
+  </dialog>
+  <template id="task-card">
+    <button type="button" class="task-card" aria-haspopup="dialog">
+      <span class="card-meta"><span class="task-id"></span><span class="open-symbol" aria-hidden="true">↗</span></span>
+      <span class="category-name"></span>
+      <span class="preview"></span>
+      <span class="setting-tag"></span>
+    </button>
+  </template>
+</body>
+</html>
